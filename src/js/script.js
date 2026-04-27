@@ -27,4 +27,11 @@ console.log(texto2);
 const texto3 = texto2.join("_");
 console.log(texto3);
 
+//metodo tofixed
+
+const precoProduto=199.99;
+const desconto= 0.15; //15%
+const precoFinal= precoProduto * (1- desconto);
+console.log (precoFinal);
+console.log(`R$ ${precoFinal.toFixed(2)}`)
 
