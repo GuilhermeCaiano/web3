@@ -52,8 +52,10 @@ const produtos =[
 
 console.log(produtos)
 const container=document.getElementById("lista-produtos");
+const mostrartotal = document.getElementById("resultado-total");
 
 function produtosCard(lista){
+    mostrartotal.innerHTML="";
     const htmlProdutos= lista.map(item => ` 
         <div class="card">
             <h3>${item.nome}</h3>
@@ -64,4 +66,20 @@ function produtosCard(lista){
 
         container.innerHTML=htmlProdutos;
 }
-produtosCard(produtos)
+// produtosCard(produtos);
+
+// FILTER - CRIA UMA NOVA LISTA APENAS COM O QUE PESQUISAR
+
+function filtrarPromocoes(){
+    const promocionais = produtos.filter(item => item.emPromocao);
+    produtosCard(promocionais);
+}
+
+// REDUCE - Reduz o array em um unico valor(soma de preços)
+
+function calcularTotal(){
+    const total = produtos.reduce((acumulador,item)=>{
+        return acumulador + item.preco
+    },0);
+    mostrartotal.innerText = `Valor Total R$ ${total}`;
+}
